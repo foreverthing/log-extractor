@@ -472,13 +472,39 @@ public class GuiInterface {
     private void runAsync(ProcessorTask task) {
         new Thread(() -> {
             try {
-                String out = task.run();
+                long startTime = System.currentTimeMillis();
+                String outFileName = task.run();
+                long endTime = System.currentTimeMillis();
+                long duration = endTime - startTime;
+                
+                // 获取文件的完整绝对路径
+                File outFile = new File(outFileName);
+                String fullPath = outFile.getAbsolutePath();
+                
+                // 格式化耗时显示
+                String durationStr;
+                if (duration < 1000) {
+                    durationStr = duration + " 毫秒";
+                } else if (duration < 60000) {
+                    durationStr = String.format("%.2f 秒", duration / 1000.0);
+                } else {
+                    long minutes = duration / 60000;
+                    long seconds = (duration % 60000) / 1000;
+                    durationStr = minutes + " 分 " + seconds + " 秒";
+                }
+                
+                String message = String.format(
+                    "成功! 文件已保存至:\n%s\n\n处理耗时: %s",
+                    fullPath,
+                    durationStr
+                );
+                
                 SwingUtilities.invokeLater(() ->
-                        JOptionPane.showMessageDialog(frame, "成功! 文件已保存至:\n" + out));
+                        JOptionPane.showMessageDialog(frame, message, "摘取完成", JOptionPane.INFORMATION_MESSAGE));
             } catch (Exception e) {
                 logger.error("Error processing", e);
                 SwingUtilities.invokeLater(() ->
-                        JOptionPane.showMessageDialog(frame, "失败: " + e.getMessage()));
+                        JOptionPane.showMessageDialog(frame, "失败: " + e.getMessage(), "错误", JOptionPane.ERROR_MESSAGE));
             }
         }).start();
     }
