@@ -7,7 +7,7 @@ package com.logtool.core;
 import org.apache.commons.compress.archivers.ArchiveEntry;
 import org.apache.commons.compress.archivers.ArchiveInputStream;
 import org.apache.commons.compress.archivers.ArchiveStreamFactory;
-import org.apache.commons.io.IOUtils;
+
 
 import java.io.*;
 import java.nio.file.Files;
