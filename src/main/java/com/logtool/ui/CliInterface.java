@@ -43,7 +43,19 @@ public class CliInterface {
             List<ArchiveHelper.FileNode> nodes = ArchiveHelper.listContents(file);
             System.out.println("发现以下文件:");
             for (int i = 0; i < nodes.size(); i++) {
-                System.out.printf("[%d] %s%n", i, nodes.get(i).name);
+                ArchiveHelper.FileNode node = nodes.get(i);
+                if (node.isDirectory) {
+                    System.out.printf("[%d] %s/%n", i, node.name);
+                } else {
+                    // 计算文件大小和行数
+                    String size = formatFileSize(node);
+                    long lineCount = countLines(node);
+                    if (lineCount >= 0) {
+                        System.out.printf("[%d] %s [%s, %d 行]%n", i, node.name, size, lineCount);
+                    } else {
+                        System.out.printf("[%d] %s [%s]%n", i, node.name, size);
+                    }
+                }
             }
 
             System.out.print("请输入序号选择文件: ");
@@ -229,5 +241,73 @@ public class CliInterface {
             return null;
         }
         return new Date[]{earliest, latest};
+    }
+    
+    /**
+     * 格式化文件大小
+     */
+    private String formatFileSize(ArchiveHelper.FileNode node) {
+        try {
+            long size;
+            if (node.parentArchive == null) {
+                // 普通文件
+                File f = new File(node.path);
+                size = f.length();
+            } else {
+                // 压缩包内文件，需要读取流来获取大小
+                try (InputStream is = ArchiveHelper.getInputStream(node)) {
+                    size = 0;
+                    byte[] buffer = new byte[8192];
+                    int bytesRead;
+                    while ((bytesRead = is.read(buffer)) != -1) {
+                        size += bytesRead;
+                    }
+                }
+            }
+            
+            if (size < 1024) {
+                return size + " B";
+            } else if (size < 1024 * 1024) {
+                return String.format("%.1f KB", size / 1024.0);
+            } else {
+                return String.format("%.1f MB", size / (1024.0 * 1024.0));
+            }
+        } catch (Exception e) {
+            logger.error("Error formatting file size", e);
+            return "未知";
+        }
+    }
+    
+    /**
+     * 计算文件行数（优化版：使用字节级读取，避免创建大量字符串对象）
+     */
+    private long countLines(ArchiveHelper.FileNode node) {
+        try (InputStream is = ArchiveHelper.getInputStream(node)) {
+            long count = 0;
+            byte[] buffer = new byte[8192]; // 8KB 缓冲区
+            int bytesRead;
+            boolean hasContent = false;
+            byte lastByte = 0;
+            
+            while ((bytesRead = is.read(buffer)) != -1) {
+                hasContent = true;
+                for (int i = 0; i < bytesRead; i++) {
+                    if (buffer[i] == '\n') {
+                        count++;
+                    }
+                    lastByte = buffer[i];
+                }
+            }
+            
+            // 如果文件有内容但最后不是换行符，最后一行也要计数
+            if (hasContent && lastByte != '\n') {
+                count++;
+            }
+            
+            return count;
+        } catch (Exception e) {
+            logger.error("Error counting lines", e);
+            return -1;
+        }
     }
 }
