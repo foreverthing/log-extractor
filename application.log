@@ -1,0 +1,76 @@
+2025-12-16 22:54:53 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-16 22:54:53 [main] INFO  com.logtool.AppMain - Running in GUI mode.
+2025-12-16 22:55:38 [Thread-5] INFO  com.logtool.core.LogProcessor - Starting processing: fanruan.log.2025-10-16.gz_line_100_200.log Mode: LINE
+2025-12-16 22:55:38 [Thread-5] INFO  com.logtool.core.LogProcessor - Processing complete. Output file: fanruan.log.2025-10-16.gz_line_100_200.log
+2025-12-16 22:58:03 [Thread-6] INFO  com.logtool.core.LogProcessor - Starting processing: fanruan.log.2025-12-06.txt_line_100_200.log Mode: LINE
+2025-12-16 22:58:03 [Thread-6] INFO  com.logtool.core.LogProcessor - Processing complete. Output file: fanruan.log.2025-12-06.txt_line_100_200.log
+2025-12-16 23:04:25 [Thread-7] INFO  com.logtool.core.LogProcessor - Starting processing: fanruan.log.2025-12-06.txt_time_2025-12-06_00_01_00_2025-12-06_00_01_00.log Mode: TIME
+2025-12-16 23:04:25 [Thread-7] ERROR com.logtool.ui.GuiInterface - Error processing
+java.time.format.DateTimeParseException: Text '2025-12-06 00:01:00' could not be parsed at index 15
+	at java.time.format.DateTimeFormatter.parseResolved0(DateTimeFormatter.java:1949)
+	at java.time.format.DateTimeFormatter.parse(DateTimeFormatter.java:1851)
+	at java.time.LocalDateTime.parse(LocalDateTime.java:492)
+	at com.logtool.core.LogProcessor.processTimeMode(LogProcessor.java:109)
+	at com.logtool.core.LogProcessor.process(LogProcessor.java:44)
+	at com.logtool.ui.GuiInterface.lambda$executeTimeMode$8(GuiInterface.java:170)
+	at com.logtool.ui.GuiInterface.lambda$runAsync$11(GuiInterface.java:199)
+	at java.lang.Thread.run(Thread.java:745)
+2025-12-18 22:52:56 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-18 22:52:56 [main] INFO  com.logtool.AppMain - Running in GUI mode.
+2025-12-18 22:55:55 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-18 22:55:55 [main] INFO  com.logtool.AppMain - Running in GUI mode.
+2025-12-18 22:56:43 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-18 22:56:43 [main] INFO  com.logtool.AppMain - Running in GUI mode.
+2025-12-18 22:56:59 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-18 22:56:59 [main] INFO  com.logtool.AppMain - Running in GUI mode.
+2025-12-18 23:05:35 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-18 23:05:35 [main] INFO  com.logtool.AppMain - Running in GUI mode.
+2025-12-18 23:06:17 [Thread-3] INFO  com.logtool.core.LogProcessor - Starting processing: fanruan_1.log_time_2025/12/18_23_06_02_2025/12/18_23_06_09.log Mode: TIME
+2025-12-18 23:06:17 [Thread-3] ERROR com.logtool.ui.GuiInterface - Error processing
+java.io.FileNotFoundException: fanruan_1.log_time_2025\12\18_23_06_02_2025\12\18_23_06_09.log (系统找不到指定的路径。)
+	at java.io.FileOutputStream.open0(Native Method)
+	at java.io.FileOutputStream.open(FileOutputStream.java:270)
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:213)
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:101)
+	at java.io.FileWriter.<init>(FileWriter.java:63)
+	at com.logtool.core.LogProcessor.process(LogProcessor.java:34)
+	at com.logtool.ui.GuiInterface.lambda$8(GuiInterface.java:235)
+	at com.logtool.ui.GuiInterface.lambda$9(GuiInterface.java:291)
+	at java.lang.Thread.run(Thread.java:745)
+2025-12-18 23:08:17 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-18 23:08:17 [main] INFO  com.logtool.AppMain - Running in GUI mode.
+2025-12-18 23:08:53 [Thread-3] INFO  com.logtool.core.LogProcessor - Starting processing: fanruan_1.log_time_2025_12_18_23_08_46_2025_12_18_23_08_50.log Mode: TIME
+2025-12-18 23:14:32 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-18 23:14:32 [main] INFO  com.logtool.AppMain - Running in GUI mode.
+2025-12-18 23:15:47 [Thread-3] INFO  com.logtool.core.LogProcessor - Starting processing: 测试.txt_time_2025_12_18_23_15_45_2025_12_18_23_15_45.log Mode: TIME
+2025-12-18 23:15:47 [Thread-3] INFO  com.logtool.core.LogProcessor - Processing complete. Output file: 测试.txt_time_2025_12_18_23_15_45_2025_12_18_23_15_45.log
+2025-12-18 23:18:09 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-18 23:18:09 [main] INFO  com.logtool.AppMain - Running in GUI mode.
+2025-12-18 23:18:41 [Thread-3] INFO  com.logtool.core.LogProcessor - Starting processing: 时间摘取测试.txt_time_2025_12_17_00_00_00_2025_12_17_00_00_07.log Mode: TIME
+2025-12-18 23:18:41 [Thread-3] INFO  com.logtool.core.LogProcessor - Processing complete. Output file: 时间摘取测试.txt_time_2025_12_17_00_00_00_2025_12_17_00_00_07.log
+2025-12-18 23:24:20 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-18 23:24:20 [main] INFO  com.logtool.AppMain - Running in GUI mode.
+2025-12-18 23:27:51 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-18 23:27:51 [main] INFO  com.logtool.AppMain - Running in CLI mode.
+2025-12-18 23:30:26 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-18 23:30:26 [main] INFO  com.logtool.AppMain - Running in CLI mode.
+2025-12-18 23:31:36 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-18 23:31:36 [main] INFO  com.logtool.AppMain - Running in CLI mode.
+2025-12-18 23:32:21 [main] INFO  com.logtool.core.LogProcessor - Starting processing: 鏃堕棿鎽樺彇娴嬭瘯.txt_time.log Mode: TIME
+2025-12-18 23:32:21 [main] INFO  com.logtool.core.LogProcessor - Processing complete. Output file: 鏃堕棿鎽樺彇娴嬭瘯.txt_time.log
+2025-12-19 22:40:12 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-19 22:40:12 [main] INFO  com.logtool.AppMain - Running in GUI mode.
+2025-12-19 22:41:09 [Thread-3] INFO  com.logtool.core.LogProcessor - Starting processing: fanruan.log.2025-12-01_line_100_200.log Mode: LINE
+2025-12-19 22:41:09 [Thread-3] INFO  com.logtool.core.LogProcessor - Processing complete. Output file: fanruan.log.2025-12-01_line_100_200.log
+2025-12-19 22:42:18 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-19 22:42:18 [main] INFO  com.logtool.AppMain - Running in GUI mode.
+2025-12-19 22:47:24 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-19 22:47:24 [main] INFO  com.logtool.AppMain - Running in GUI mode.
+2025-12-19 22:49:57 [Thread-3] INFO  com.logtool.core.LogProcessor - Starting processing: fanruan.log.2025-12-01_line_10_534358.log Mode: LINE
+2025-12-19 22:49:57 [Thread-3] INFO  com.logtool.core.LogProcessor - Processing complete. Output file: fanruan.log.2025-12-01_line_10_534358.log
+2025-12-19 22:51:18 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-19 22:51:18 [main] INFO  com.logtool.AppMain - Running in GUI mode.
+2025-12-19 22:51:53 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-19 22:51:53 [main] INFO  com.logtool.AppMain - Running in GUI mode.
+2025-12-19 22:54:46 [main] INFO  com.logtool.AppMain - Application starting...
+2025-12-19 22:54:46 [main] INFO  com.logtool.AppMain - Running in GUI mode.
